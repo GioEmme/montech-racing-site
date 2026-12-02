@@ -187,7 +187,7 @@ class Handler(SimpleHTTPRequestHandler):
                 a[..., 3:] = np.maximum(a[..., 3:], k * 255)
             Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(src)
             self.rebuild(mid, src)
-            self.reply({"ok": True})
+            self.reply({"ok": True, "crop": crop_of(mid)})
         except Exception as e:
             self.reply({"ok": False, "msg": str(e)}, 400)
 

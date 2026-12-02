@@ -165,6 +165,9 @@
       const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const j = await r.json();
       $("status").textContent = j.ok ? "Fatto ✓" : (j.msg || "Errore");
+      if (j.ok && !j.crop) {                             // per sicurezza: rilegge i ritagli dal server
+        try { const t = await (await fetch("js/crops-fix.js?t=" + Date.now())).text(); window.MT_CROPS = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); } catch {}
+      }
       if (j.ok) { if (j.crop) (window.MT_CROPS = window.MT_CROPS || {})[m.id] = j.crop; reloadImg(); m._t = Date.now(); layout(); }
     } catch { $("status").textContent = "Server dell'editor non attivo"; }
     clearPaint();
